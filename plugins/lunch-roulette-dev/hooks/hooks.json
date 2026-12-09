@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/pre-commit-check.sh",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}\"/hooks/pre-commit-check.sh",
             "timeout": 120,
             "statusMessage": "커밋 전 lint · build · test 실행 중..."
           }

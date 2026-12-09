@@ -1,0 +1,14 @@
+{
+  "name": "lunch-roulette",
+  "owner": {
+    "name": "lunch-roulette"
+  },
+  "description": "오늘 뭐 먹지? 룰렛 프로젝트의 Claude Code 개발 도구",
+  "plugins": [
+    {
+      "name": "lunch-roulette-dev",
+      "source": "./plugins/lunch-roulette-dev",
+      "description": "코드 리뷰 스킬, 코드 리뷰 서브에이전트, 커밋 전 lint·build·test 훅"
+    }
+  ]
+}

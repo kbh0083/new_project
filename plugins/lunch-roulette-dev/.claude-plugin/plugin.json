@@ -1,0 +1,8 @@
+{
+  "name": "lunch-roulette-dev",
+  "version": "0.1.0",
+  "description": "오늘 뭐 먹지? 룰렛 개발 도구: 코드 리뷰 스킬, 코드 리뷰 서브에이전트, 커밋 전 lint·build·test 훅",
+  "author": {
+    "name": "lunch-roulette"
+  }
+}

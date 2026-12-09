@@ -28,9 +28,11 @@ node --test --test-name-pattern="spinEnd" "test/*.test.js"   # 테스트 하나�
 
 `innerHTML`에 템플릿 리터럴로 값 끼워 넣기, `console.log`, `debugger`, `var`, `eval`, 줄 끝 공백을 금지한다. 또 `getElementById('x')`로 찾는 id가 HTML에 실제로 있는지, `target="_blank"` 링크에 `rel="noopener"`가 있는지 검사한다. 사용자나 저장소에서 온 값은 `textContent`로 넣는다.
 
-## Claude Code 설정 (.claude/)
+## Claude Code 플러그인 (plugins/lunch-roulette-dev/)
 
-- **훅** `hooks/pre-commit-check.sh`(PreToolUse/Bash): Claude가 `git commit`을 실행하면 lint → build → test를 돌리고, 실패하면 exit 2로 커밋을 막는다. 스테이징된 내용이 아니라 작업 트리를 검사한다.
-- **스킬** `skills/project-code-review`: 이 프로젝트의 리뷰 체크리스트(버그, 보안, 접근성·모바일, 가독성·성능)와 보고 형식.
-- **에이전트** `agents/code-reviewer`: 위 스킬을 미리 불러오는 읽기 전용 리뷰어.
-- 에이전트나 스킬 파일의 frontmatter `description`이 따옴표로 시작하면 값 전체를 따옴표로 감싸야 한다. 그렇지 않으면 YAML 오류로 로드되지 않는다. 새 에이전트는 Claude Code를 재시작해야 인식된다.
+리뷰 스킬, 리뷰 에이전트, 커밋 전 훅은 `.claude/`가 아니라 이 플러그인에 있다. 저장소 루트의 `.claude-plugin/marketplace.json`이 이 폴더를 `lunch-roulette` 마켓플레이스로 선언한다. 설치 설정은 커밋하지 않는다: 마켓플레이스 경로가 절대 경로로 기록되기 때문에, 각자 `local` 범위로 설치해 git에 올라가지 않는 `.claude/settings.local.json`에 둔다(설치 명령은 플러그인 README). 마켓플레이스가 폴더라서 플러그인 파일을 고친 뒤 `/reload-plugins`만 하면 반영된다.
+
+- **훅** `hooks/pre-commit-check.sh`(PreToolUse/Bash, `hooks/hooks.json`에 등록): Claude가 `git commit`을 실행하면 lint → build → test를 돌리고, 실패하면 exit 2로 커밋을 막는다. `package.json`이나 그 안의 스크립트가 없으면 건너뛰고, `package.json`을 읽을 수 없으면 막는다. 프로젝트 루트는 `CLAUDE_PROJECT_DIR`, 없으면 훅 입력 `cwd`의 git 루트다. 스테이징된 내용이 아니라 작업 트리를 검사한다.
+- **스킬** `lunch-roulette-dev:project-code-review`: 이 프로젝트의 리뷰 체크리스트(버그, 보안, 접근성·모바일, 가독성·성능)와 보고 형식.
+- **에이전트** `lunch-roulette-dev:code-reviewer`: 위 스킬을 미리 불러오는 리뷰어. 도구로 Bash를 허용하지만 지시문으로 읽기 전용을 지킨다.
+- 에이전트나 스킬 파일의 frontmatter `description`이 따옴표로 시작하면 값 전체를 따옴표로 감싸야 한다. 그렇지 않으면 YAML 오류로 로드되지 않는다. `claude plugin validate plugins/lunch-roulette-dev`로 검사한다.
